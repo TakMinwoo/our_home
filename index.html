@@ -1,0 +1,709 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>우리집 임장노트 · 구매 기준</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#183e36;font:16px/1.6 system-ui,sans-serif;word-break:keep-all}main{max-width:850px;margin:auto;padding:20px 16px 80px}header,nav,.line,.row,.title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,.title{justify-content:space-between}button,select,input{font:inherit;font-size:16px;color:inherit;min-width:0;max-width:100%;border:1px solid #ced9cf;background:white;padding:9px 12px;border-radius:11px;min-height:44px}button,select{cursor:pointer}button{font-size:14px;font-weight:600}button:hover{border-color:#187558}button.on,button[aria-pressed=true]{background:#145747;color:white;border-color:#145747}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d28d39}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,5vw,34px);letter-spacing:-1px}h2{font-size:21px;margin:20px 0 8px}h3{font-size:18px;line-height:1.4;flex:1}small,label,.muted{font-size:14px;color:#516861}header{margin-bottom:18px}header b{font-size:19px}.hero{background:#103f37;color:#fff;border-radius:22px;padding:24px;position:relative;overflow:hidden}.hero p{color:#d3e7db;font-size:15px;max-width:75%}.hero svg{position:absolute;right:-5px;bottom:-4px;width:24%;max-width:148px}.hero button{color:#173d34;background:#d9f2ae;border:none;margin-top:16px}nav{margin:14px 0}nav button{flex:auto}article,details,.sheet{background:white;border-radius:17px;padding:19px;margin:12px 0;border:1px solid #dce3d9}article .line{margin-top:12px}.row{margin-top:12px;align-items:end}.row label{flex:1;min-width:105px}input,select{display:block;width:100%}label input{margin-top:4px}.help{border-radius:50%;width:44px;background:#ebf5ed;font-size:20px;color:#156349}.term{font-size:13px;color:#32725c;font-weight:bold}.sub{font-size:13px;padding:7px;background:#f6f8f6}.error{color:#a34222;font-size:14px}.tag{font-size:13px;color:#41675c;background:#e9f1e7;padding:3px 10px;border-radius:9px}summary{cursor:pointer;font-weight:bold}details p{margin:12px 0}#state{font-size:12px}dialog{color:inherit;border:0;border-radius:24px;padding:0;width:min(92%,550px);max-height:90dvh;overscroll-behavior:contain}dialog::backdrop{background:#0b2722a8}dialog header{position:sticky;top:0;background:white;padding:14px 20px;margin:0;border-bottom:1px solid #eee;z-index:1}dialog h2{margin:0}.body{padding:18px 21px 22px}.body h3{font-size:16px;margin:18px 0 4px;color:#13654d}.body h3:first-child{margin-top:0}.body p{line-height:1.7}.example{background:#eff5e8;padding:14px;border-radius:15px;margin:14px 0}.example svg{width:100%;max-height:124px}.example input{accent-color:#146553;padding:0;margin:0}.body a{color:#13654d;font-size:14px;margin-right:10px}.entry{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.entry span{font-weight:400;font-size:13px;color:#526e63}.entry b{font-size:16px}.wide{width:100%;margin-top:15px}#scope{border-bottom:1px solid #d6ded5;padding-bottom:13px}#scope button{flex:none}.paper{background:#fff2d8;border-radius:12px;padding:12px;margin:10px 0;font-size:14px}#topics{width:auto;max-width:100%}#mainnav button{padding-inline:9px}@media(max-width:480px){.hero{padding:18px}.hero p{max-width:85%}article{padding:15px}main{padding:12px}.hero svg{width:23%}.row label{min-width:100px}dialog{width:96%;margin:auto auto 0;border-radius:22px 22px 0 0}.line{gap:6px}#mainnav{gap:5px}#mainnav button{font-size:13px}}
+</style>
+<main><header><b>⌂　우리집 임장노트</b><span id=state>이 기기에서만 기록</span></header>
+<section class=hero><h1>어떤 집을 찾으세요?</h1><p>우리 기준을 먼저 정하고, 낯선 말은 물음표를 눌러 알아보세요.</p>
+<button id=demo>건폐율과 용적률 비교하기 ↗</button>
+<svg viewBox="0 0 150 155" aria-hidden="true"><path fill="#7db3a2" d="M32 154V38L80 20v134"/><path fill="#d6efa5" d="M80 20l36 23v112H80"/><path stroke="#174d40" stroke-width="10" stroke-dasharray="7 7" d="M49 52v94M68 45v94M96 51v94"/><path fill="#f1c379" d="M8 155V95l27-20 27 20v60"/><path fill="#236c5a" d="M27 155v-34h16v34"/><ellipse cx="125" cy="114" rx="20" ry="33" fill="#76ae70"/><path stroke="#163a34" stroke-width="3" d="M125 112v43"/></svg></section>
+<nav id=mainnav></nav><div id=scope class=line></div><div id=tools></div><div id=cards></div>
+<details id=custom><summary>직접 조건 추가</summary><p class=muted>선택한 사람 또는 공동 기준에 추가됩니다.</p><label>질문<input id=q maxlength=100></label><label>답변 방식<select id=kind><option value=text>메모</option><option value="<">최대 수치</option><option value=">">최소 수치</option></select></label><label>단위<input id=unit maxlength=12></label><label>내가 확인하려는 이유<input id=why maxlength=200></label><button class="wide on" id=add>추가하기</button></details>
+<details><summary>백업과 불러오기 · 사용 전 안내</summary><p>로그인 없이 같은 브라우저에서 함께 쓰는 시제품입니다. 개인 탭은 비공개가 아닙니다. 이름 대신 별명을 쓰고 민감한 금액·주소 입력은 피하세요. 파일 위치나 브라우저가 바뀌면 기록을 불러오지 못할 수 있습니다.</p><button id=save>전체 기준표 저장</button><p>내려받은 JSON에는 숨긴 답변도 들어갑니다. 불러오면 현재 기준표를 교체합니다. 이전 1.0 파일은 기존 답변을 별도 보관하고 형식이 맞는 항목만 옮깁니다.</p><input type=file id=load accept=".json" aria-label="기준표 불러오기"><p id=legacy></p></details>
+<p class=muted>가격 설명은 비교할 때 고려할 가능성을 다룹니다. 예시는 가상이며 실제 시세나 예상 상승률을 제공하지 않습니다.</p></main>
+<dialog id=help aria-labelledby=heading><header><h2 id=heading></h2><button id=close>닫기 ×</button></header><div id=info class=body></div></dialog>
+<script>
+const M=[
+ {
+  "id": "price",
+  "title": "매매가격",
+  "q": "집값은 어디까지 생각하세요?",
+  "kind": "\u003c만원",
+  "meaning": "매도인이 부르는 금액은 호가, 계약을 맺은 금액은 실거래가예요. 이 칸에는 집값만 적어요.",
+  "price": "같은 단지라도 면적·층·수리 상태에 따라 거래금액이 달라요. 한 건만으로 비싸다고 판단하기 어려워요.",
+  "check": "최근 같은 전용면적의 해제되지 않은 거래를 날짜·층과 함께 살펴보세요.",
+  "when": "",
+  "group": "공동 기본",
+  "core": true,
+  "personal": false
+ },
+ {
+  "id": "area",
+  "title": "전용면적",
+  "q": "최소 어느 정도의 넓이가 필요한가요?",
+  "kind": ">㎡",
+  "meaning": "한 세대가 독립적으로 사용하는 주거 면적이에요. 공용 복도·계단은 빠져요. 59㎡와 84㎡는 대표적인 면적 유형이에요.",
+  "price": "넓을수록 총액이 커질 수 있지만 방 배치나 수납에 따라 체감은 달라요. 59.94㎡와 59㎡처럼 표기 차이도 있어요.",
+  "check": "공급면적과 혼동하지 말고 평면도에 침대와 책상 크기를 대입해 보세요.",
+  "when": "",
+  "group": "공동 기본",
+  "core": true,
+  "personal": false
+ },
+ {
+  "id": "region",
+  "title": "생활권",
+  "q": "어느 동네에서 살고 싶나요?",
+  "kind": "text",
+  "meaning": "생활권은 출근·장보기·돌봄 등 평소 오가는 범위예요.",
+  "price": "같은 행정동 안에서도 역 출입구나 큰길 위치에 따라 선호가 갈릴 수 있어요.",
+  "check": "동네나 역 이름을 적고 평일 저녁에 자주 갈 곳까지 걸어보세요.",
+  "when": "",
+  "group": "공동 기본",
+  "core": true,
+  "personal": false
+ },
+ {
+  "id": "move",
+  "title": "입주일",
+  "q": "언제부터 언제까지 입주해야 하나요?",
+  "kind": "date",
+  "meaning": "열쇠를 받고 실제로 이사할 수 있는 기간이에요. 계약일이나 잔금일과 다를 수 있어요.",
+  "price": "날짜가 맞지 않으면 집값이 같아도 임시 거처나 보관 비용이 생길 수 있어요.",
+  "check": "현재 집을 비우는 날과 새집에 들어갈 수 있는 날을 각각 확인하세요.",
+  "when": "",
+  "group": "공동 기본",
+  "core": true,
+  "personal": false
+ },
+ {
+  "id": "rooms",
+  "title": "방 개수",
+  "q": "방이 몇 개 필요하세요?",
+  "kind": ">개",
+  "meaning": "침실 외에 재택근무나 취미용으로 따로 쓸 방도 세어 보세요.",
+  "price": "같은 면적이라도 작은 방 활용도에 따라 찾는 사람이 달라질 수 있어요.",
+  "check": "문을 열어 둔 상태에서 침대와 책상이 함께 들어가는지 재보세요.",
+  "when": "",
+  "group": "공동 기본",
+  "core": false,
+  "personal": false
+ },
+ {
+  "id": "baths",
+  "title": "욕실",
+  "q": "욕실은 몇 개 필요하세요?",
+  "kind": ">개",
+  "meaning": "욕실 숫자와 실제로 샤워가 가능한 공간 수는 다를 수 있어요.",
+  "price": "동시 사용이 편리하면 가족 수요에 유리할 수 있지만 수리비도 늘 수 있어요.",
+  "check": "두 욕실의 환기와 샤워 공간을 따로 확인하세요.",
+  "when": "",
+  "group": "공동 기본",
+  "core": false,
+  "personal": false
+ },
+ {
+  "id": "occupants",
+  "title": "거주 인원",
+  "q": "입주 후 몇 명이 함께 살 예정인가요?",
+  "kind": "=명",
+  "meaning": "공간을 같이 쓰는 인원이에요. 자세한 가족관계는 적지 않아도 돼요.",
+  "price": "인원 자체로 시세를 매기지 않아요. 필요한 방과 수납 규모를 정하는 기준이에요.",
+  "check": "지금과 몇 년 뒤에 필요한 방을 나눠 적어 보세요.",
+  "when": "",
+  "group": "공동 기본",
+  "core": false,
+  "personal": false
+ },
+ {
+  "id": "kids",
+  "title": "돌봄과 교육",
+  "q": "육아·통학 조건도 살펴볼까요?",
+  "kind": "!예/아니요",
+  "meaning": "자녀 계획을 공개하지 않아도 관련 질문을 열 수 있어요.",
+  "price": "통학이 수월한 집을 찾는 수요가 있을 수 있지만 학교까지의 거리만으로 가격이 정해지진 않아요.",
+  "check": "아이 걸음으로 신호 대기와 차량 출입 동선을 확인하세요.",
+  "when": "",
+  "group": "공동 기본",
+  "core": false,
+  "personal": false
+ },
+ {
+  "id": "cars",
+  "title": "차량 수",
+  "q": "입주 후 주차할 차량은 몇 대인가요?",
+  "kind": "=대",
+  "meaning": "구매 예정 차량까지 포함해요. 0대를 적으면 주차 질문이 접혀요.",
+  "price": "차량 수는 집값 지표가 아니에요. 두 번째 차량 등록이 제한되면 외부 주차비가 들 수 있어요.",
+  "check": "관리사무소에 추가 차량 등록 가능 여부와 요금을 물어보세요.",
+  "when": "",
+  "group": "공동 기본",
+  "core": false,
+  "personal": false
+ },
+ {
+  "id": "space",
+  "title": "건폐율",
+  "q": "단지 지상 공간에서 무엇을 원하시나요?",
+  "kind": "+넓은 산책로/넉넉한 동 간격/차 없는 지상 공간",
+  "meaning": "단지 땅을 위에서 봤을 때 건축면적이 차지하는 비율이에요. 같은 대지에 여러 동이 있으면 건축면적을 합산해요.",
+  "price": "지상에 남은 공간이 산책로와 녹지로 쓰이면 선호가 높아질 수 있어요. 주차장이나 차도일 수도 있어서 건폐율만으로 가격을 예측할 수 없어요.",
+  "check": "거실 앞 다른 동의 창이 얼마나 가깝게 보이나요? 남는 공간이 보도인지 차도인지 걸어 보세요.",
+  "when": "",
+  "group": "단지와 입주",
+  "core": false,
+  "personal": false
+ },
+ {
+  "id": "density",
+  "title": "용적률",
+  "q": "단지 안의 혼잡이 걱정되나요?",
+  "kind": "걱정됨/괜찮음",
+  "meaning": "땅 면적에 비해 건물의 여러 층을 합한 바닥면적이 얼마나 큰지 나타내요. 법에서 제외하는 지하층 등은 계산에서 빠져요.",
+  "price": "현 용적률이 낮으면 증축 여지를 기대하는 수요가 있을 수 있어요. 실제 허용 범위·공사비·일반분양 수입에 따라 달라져요. 용적률은 거주 인원도 아니에요.",
+  "check": "건축물대장에 적힌 현재 수치와 정비계획상 수치를 구별하고, 출근 시간 승강기 대기와 차량 출구를 보세요.",
+  "when": "",
+  "group": "단지와 입주",
+  "core": false,
+  "personal": false
+ },
+ {
+  "id": "households",
+  "title": "세대수",
+  "q": "최소 몇 세대 규모를 원하세요?",
+  "kind": ">세대",
+  "meaning": "한 단지에 몇 가구가 살도록 구성됐는지 나타내요.",
+  "price": "대단지는 거래 사례가 많을 수 있지만 세대수만으로 관리비나 집값을 판단하기는 어려워요.",
+  "check": "같은 규모에서 관리비와 실제 이용 가능한 공용시설을 비교하세요.",
+  "when": "",
+  "group": "단지와 입주",
+  "core": false,
+  "personal": false
+ },
+ {
+  "id": "age",
+  "title": "연식",
+  "q": "준공 후 몇 년까지 괜찮나요?",
+  "kind": "\u003c년",
+  "meaning": "건물이 완공되어 사용된 기간이에요. 리모델링한 실내와 공용 배관의 나이는 다를 수 있어요.",
+  "price": "신축 선호나 구축의 입지·정비 기대가 각각 호가에 반영될 수 있어요.",
+  "check": "배관과 승강기 교체 이력, 최근 누수 보수 내역을 확인하세요.",
+  "when": "",
+  "group": "단지와 입주",
+  "core": false,
+  "personal": false
+ },
+ {
+  "id": "tenant",
+  "title": "세입자 거주",
+  "q": "현재 세입자가 사는 매물도 볼까요?",
+  "kind": "가능/입주일 확인 후/제외",
+  "meaning": "계약할 때 다른 사람이 살고 있는 집이에요.",
+  "price": "실제 입주가 늦으면 선택할 수 있는 매수자가 줄 수 있어요. 낮은 호가보다 날짜 확인이 먼저예요.",
+  "check": "중개사에게 계약 만료일과 실제 인도 가능일이 각각 확인됐는지 물어보세요.",
+  "when": "",
+  "group": "단지와 입주",
+  "core": false,
+  "personal": false
+ },
+ {
+  "id": "parkingUse",
+  "title": "주차 여유",
+  "q": "늦은 밤 어느 정도까지 감수할 수 있나요?",
+  "kind": "바로 주차/잠시 탐색/가끔 이중주차",
+  "meaning": "세대당 주차대수는 전체 주차면 수를 세대수로 나눈 값이에요. 1,100면 ÷ 1,000세대는 1.1대예요.",
+  "price": "주차 스트레스가 적으면 매수자에게 장점이 될 수 있어요. 평균 1.1대가 우리 차 한 자리 보장을 뜻하지는 않아요.",
+  "check": "평일 밤 10시 무렵 방문할 수 있다면 이중주차와 빈 자리에서 해당 동까지의 거리를 확인하세요.",
+  "when": "cars+",
+  "group": "단지와 입주",
+  "core": false,
+  "personal": false
+ },
+ {
+  "id": "underground",
+  "title": "주차장 연결",
+  "q": "주차장에서 집까지 계단 없이 갈 수 있어야 하나요?",
+  "kind": "예/아니요",
+  "meaning": "지하주차장이 있어도 우리 동 승강기까지 실내로 연결되지 않을 수 있어요.",
+  "price": "유모차나 짐 이동이 편한 동을 선호할 수 있어요. 단지 전체가 같은 조건이라고 가정하지 마세요.",
+  "check": "실제로 주차면부터 승강기까지 걸으며 계단과 문턱을 보세요.",
+  "when": "cars+",
+  "group": "단지와 입주",
+  "core": false,
+  "personal": false
+ },
+ {
+  "id": "heat",
+  "title": "난방 방식",
+  "q": "어떤 난방 방식을 선호하나요?",
+  "kind": "+지역난방/개별난방/중앙난방",
+  "meaning": "지역난방은 외부 열원, 개별난방은 세대별 설비, 중앙난방은 단지 등 공용 설비로 난방해요.",
+  "price": "난방 방식 하나보다 단열과 실제 겨울 비용이 매수 판단에 중요할 수 있어요.",
+  "check": "같은 면적의 겨울철 사용량과 난방비를 구분해 보세요.",
+  "when": "",
+  "group": "단지와 입주",
+  "core": false,
+  "personal": false
+ },
+ {
+  "id": "school",
+  "title": "통학로",
+  "q": "초등학교까지 도보 몇 분이면 좋겠나요?",
+  "kind": "\u003c분",
+  "meaning": "집에서 학교 출입구까지 아이가 실제로 다니는 길이에요.",
+  "price": "가까워도 큰길을 건너거나 배정 학교가 다르면 기대한 이점이 줄어들어요.",
+  "check": "해당 동의 배정 학교를 관할 교육지원청에 확인하고 등교 시간에 걸어 보세요.",
+  "when": "kids=예",
+  "group": "단지와 입주",
+  "core": false,
+  "personal": false
+ },
+ {
+  "id": "cross",
+  "title": "통학로 횡단",
+  "q": "통학길에 큰길을 건너도 괜찮나요?",
+  "kind": "가능/불가",
+  "meaning": "직선거리보다 횡단보도와 차량이 드나드는 구간을 봐요.",
+  "price": "차도와 잘 분리된 동선은 가족 단위 매수자에게 장점이 될 수 있어요.",
+  "check": "우회전 차량과 주차장 출구가 통학길을 가로지르는지 확인하세요.",
+  "when": "kids=예",
+  "group": "단지와 입주",
+  "core": false,
+  "personal": false
+ },
+ {
+  "id": "daycare",
+  "title": "어린이집",
+  "q": "단지 안 어린이집이 필요한가요?",
+  "kind": "예/아니요",
+  "meaning": "시설이 있다는 것과 원하는 시기에 입소할 수 있다는 것은 달라요.",
+  "price": "등하원 부담 감소가 선호에 영향을 줄 수 있어요. 입소가 어렵다면 실제 이점은 줄어요.",
+  "check": "운영 시간과 대기 현황을 시설에 확인하세요.",
+  "when": "kids=예",
+  "group": "단지와 입주",
+  "core": false,
+  "personal": false
+ },
+ {
+  "id": "payment",
+  "title": "월 원리금",
+  "q": "한 달에 얼마까지 상환할 수 있나요?",
+  "kind": "\u003c만원",
+  "meaning": "매달 갚는 대출 원금과 이자의 합계예요. 관리비는 따로 잡아요.",
+  "price": "시세를 결정하는 수치가 아니에요. 같은 집도 대출 기간과 금리에 따라 월 부담이 달라져요.",
+  "check": "금융기관의 상환 일정표에서 금리와 기간을 확인하세요.",
+  "when": "",
+  "group": "자금과 일정",
+  "core": false,
+  "personal": false
+ },
+ {
+  "id": "fee",
+  "title": "관리비",
+  "q": "매달 관리비는 어느 정도까지 괜찮나요?",
+  "kind": "\u003c만원",
+  "meaning": "단지 공용비와 개인 사용료가 섞일 수 있어요.",
+  "price": "고정비가 크면 매수 선호가 달라질 수 있어요. 고지서 한 장으로 집값을 조정하지 마세요.",
+  "check": "같은 면적의 여름·겨울 고지서와 포함 항목을 맞춰 보세요.",
+  "when": "",
+  "group": "자금과 일정",
+  "core": false,
+  "personal": false
+ },
+ {
+  "id": "repair",
+  "title": "수리 예산",
+  "q": "수리비를 얼마까지 쓸 수 있나요?",
+  "kind": "\u003c만원",
+  "meaning": "입주 전에 고쳐야 하는 부분과 취향에 따른 공사를 나눠요.",
+  "price": "낮은 호가도 필수 수리비를 더하면 수리된 집보다 비쌀 수 있어요.",
+  "check": "창호·배관·욕실 견적을 같은 범위로 비교하세요.",
+  "when": "",
+  "group": "자금과 일정",
+  "core": false,
+  "personal": false
+ },
+ {
+  "id": "costs",
+  "title": "부대비용",
+  "q": "취득세·중개보수·등기 등 별도 예산은 얼마인가요?",
+  "kind": "=만원",
+  "meaning": "집값 이외에 매수 과정에서 지출할 비용이에요. 이 칸은 직접 확인한 예산만 기록해요.",
+  "price": "실거래가에는 개인별 부대비용이 포함되지 않아요. 매수에 필요한 총액은 달라져요.",
+  "check": "세액과 보수, 등기 관련 견적을 각각 확인한 뒤 합계만 적으세요.",
+  "when": "",
+  "group": "자금과 일정",
+  "core": false,
+  "personal": false
+ },
+ {
+  "id": "funding",
+  "title": "보증금 회수",
+  "q": "지금 집 보증금을 돌려받아야 잔금을 낼 수 있나요?",
+  "kind": "!예/아니요",
+  "meaning": "현재 집 보증금이 새집 잔금의 일부인지 확인해요.",
+  "price": "가격보다 자금이 들어오는 날짜에 영향을 줘요. 회수가 늦어지면 별도 비용이 생길 수 있어요.",
+  "check": "계약 만기일과 반환 예정일을 구별하세요.",
+  "when": "",
+  "group": "자금과 일정",
+  "core": false,
+  "personal": false
+ },
+ {
+  "id": "returnDate",
+  "title": "반환 예정일",
+  "q": "보증금은 언제 돌아올 예정인가요?",
+  "kind": "day",
+  "meaning": "실제로 돈을 쓸 수 있을 것으로 예상하는 날이에요.",
+  "price": "반환일이 잔금일보다 늦으면 집값만으로는 보이지 않는 자금 공백이 생겨요.",
+  "check": "반환 일정이 확정됐는지 따로 확인하세요.",
+  "when": "funding=예",
+  "group": "자금과 일정",
+  "core": false,
+  "personal": false
+ },
+ {
+  "id": "renewal",
+  "title": "정비사업",
+  "q": "정비사업을 추진하는 단지도 볼까요?",
+  "kind": "!재건축/리모델링/둘 다/제외",
+  "meaning": "재건축은 기존 건물을 철거하고 새로 짓는 방식이고 리모델링은 기존 구조를 활용해 고치는 방식이에요.",
+  "price": "개발 기대가 호가에 먼저 반영될 수 있어요. 계획이 지연되거나 비용이 늘 가능성도 있어요.",
+  "check": "추진 소문과 공식 고시를 구분하고 사업이 늦어져도 살 만한지 확인하세요.",
+  "when": "",
+  "group": "자금과 일정",
+  "core": false,
+  "personal": false
+ },
+ {
+  "id": "contribution",
+  "title": "추가분담금",
+  "q": "추가로 부담할 수 있는 금액에 한도가 있나요?",
+  "kind": "\u003c만원",
+  "meaning": "사업비와 배정받는 주택 등에 따라 조합원이 더 내야 할 수 있는 비용이에요.",
+  "price": "매수가가 같아도 추가 부담과 이주 기간이 다르면 총비용이 달라요. 추정치는 확정액과 달라질 수 있어요.",
+  "check": "추정 자료의 작성일과 공사비 가정, 이주비 포함 여부를 확인하세요.",
+  "when": "renewal!제외",
+  "group": "자금과 일정",
+  "core": false,
+  "personal": false
+ },
+ {
+  "id": "destination",
+  "title": "출근지",
+  "q": "주로 어느 역이나 동네까지 이동하나요?",
+  "kind": "text",
+  "meaning": "자주 가는 목적지예요. 회사나 집의 상세 주소는 쓰지 않아도 돼요.",
+  "price": "특정 업무지구 접근성이 여러 사람에게 유리할 때 수요에 영향을 줄 수 있어요.",
+  "check": "목적지 역에서 직장 입구까지도 포함해 보세요.",
+  "when": "",
+  "group": "개인 교통",
+  "core": true,
+  "personal": true
+ },
+ {
+  "id": "transport",
+  "title": "이동 수단",
+  "q": "평소 어떤 방법으로 이동하세요?",
+  "kind": "+지하철/버스/자가용/도보/자전거/재택",
+  "meaning": "환승해서 이용하는 교통수단도 함께 선택해요.",
+  "price": "여러 대안이 있으면 이동이 편리해질 수 있지만 노선 수보다 실제 배차가 중요해요.",
+  "check": "출근 시간과 귀가 시간에 각각 경로를 검색하세요.",
+  "when": "",
+  "group": "개인 교통",
+  "core": true,
+  "personal": true
+ },
+ {
+  "id": "commute",
+  "title": "편도 출근 시간",
+  "q": "현관에서 직장까지 몇 분이면 좋을까요?",
+  "kind": "\u003c분",
+  "meaning": "걷기·대기·환승·주차를 포함한 편도 시간이에요.",
+  "price": "여러 업무지구까지 시간이 짧으면 수요층이 넓어질 수 있어요. 개인 시간 절약을 시세로 환산하지는 않아요.",
+  "check": "평일 출근 시각에 문을 나서서 도착할 때까지 재보세요.",
+  "when": "",
+  "group": "개인 교통",
+  "core": true,
+  "personal": true
+ },
+ {
+  "id": "walk",
+  "title": "역 접근성",
+  "q": "거주 동부터 역 입구까지 몇 분이면 괜찮나요?",
+  "kind": "\u003c분",
+  "meaning": "지도상 직선거리 대신 실제 걸리는 시간을 써요.",
+  "price": "같은 단지에서도 역과 가까운 동과 먼 동의 선호가 다를 수 있어요.",
+  "check": "신호 대기와 경사를 포함해 걷고 승강장까지 걸리는 시간도 따로 재세요.",
+  "when": "transport=지하철",
+  "group": "개인 교통",
+  "core": false,
+  "personal": true
+ },
+ {
+  "id": "transfer",
+  "title": "환승",
+  "q": "최대 몇 번까지 갈아탈 수 있나요?",
+  "kind": "\u003c회",
+  "meaning": "지하철과 버스를 바꿔 타는 경우도 포함해요.",
+  "price": "직통 노선의 편의가 선호로 이어질 수 있지만 배차가 길면 장점이 줄어요.",
+  "check": "환승 통로의 길이와 계단을 직접 확인하세요.",
+  "when": "transport=버스,지하철",
+  "group": "개인 교통",
+  "core": false,
+  "personal": true
+ },
+ {
+  "id": "drive",
+  "title": "차량 정체",
+  "q": "단지를 빠져나가는 데 몇 분까지 괜찮나요?",
+  "kind": "\u003c분",
+  "meaning": "주차면부터 단지 밖 큰길에 진입하는 시간이에요.",
+  "price": "간선도로가 가까워도 출구 병목과 소음이 있으면 장점이 줄 수 있어요.",
+  "check": "평일 아침 진출입 대기 줄과 좌회전 신호를 확인하세요.",
+  "when": "transport=자가용",
+  "group": "개인 교통",
+  "core": false,
+  "personal": true
+ },
+ {
+  "id": "priority",
+  "title": "실거주와 환금성",
+  "q": "집을 고를 때 어느 쪽을 더 중시하세요?",
+  "kind": "!거주 편의/균형/다시 팔기 쉬움",
+  "meaning": "환금성은 팔고 싶을 때 적정한 조건으로 거래하기 쉬운 정도예요.",
+  "price": "거래량은 단서일 뿐이에요. 거래가 드문 단지의 마지막 가격이 지금 가격과 다를 수 있어요.",
+  "check": "비슷한 규모와 면적끼리 거래 건수와 최근 계약일을 비교하세요.",
+  "when": "",
+  "group": "개인 취향",
+  "core": false,
+  "personal": true
+ },
+ {
+  "id": "direction",
+  "title": "향",
+  "q": "거실 창은 어느 방향이면 좋을까요?",
+  "kind": "+남향/남동향/남서향/동향/서향/북향/북동향/북서향",
+  "meaning": "주로 거실의 큰 창이 바라보는 방향이에요.",
+  "price": "햇빛이 잘 드는 집을 선호할 수 있지만 앞동에 가리면 같은 향이라도 체감이 달라요.",
+  "check": "방문 시각과 날씨를 기록하고 주변 동의 그림자를 확인하세요.",
+  "when": "",
+  "group": "개인 취향",
+  "core": false,
+  "personal": true
+ },
+ {
+  "id": "floorBand",
+  "title": "층과 위치",
+  "q": "어느 층까지 고려하나요?",
+  "kind": "+1층/저층(1층 제외)/중층/고층/최상층",
+  "meaning": "몇 층인지와 그 건물에서 얼마나 높은 위치인지 함께 봐요.",
+  "price": "조망과 사생활이 좋아질 수도 있고 승강기 대기가 길어질 수도 있어요. 정해진 로열층은 없어요.",
+  "check": "전체 층수와 앞동 높이, 창밖 보행자 시선을 함께 보세요.",
+  "when": "",
+  "group": "개인 취향",
+  "core": false,
+  "personal": true
+ },
+ {
+  "id": "noise",
+  "title": "생활 소음",
+  "q": "어떤 소음이 가장 걱정되나요?",
+  "kind": "+도로/철도/층간/승강기/상가",
+  "meaning": "창밖에서 오는 소음과 건물 안에서 전해지는 소음을 나눠 봐요.",
+  "price": "같은 단지에서도 도로를 향한 동과 안쪽 동의 선호가 다를 수 있어요.",
+  "check": "창문을 열고 닫아 비교하고 다른 시간에 재방문하세요. 조용한 한 번의 방문으로 단정하지 마세요.",
+  "when": "",
+  "group": "개인 취향",
+  "core": false,
+  "personal": true
+ },
+ {
+  "id": "layout",
+  "title": "구조와 맞통풍",
+  "q": "어떤 구조가 필요하세요?",
+  "kind": "+맞통풍/독립 주방/대면형 주방/팬트리/드레스룸",
+  "meaning": "맞통풍은 서로 다른 쪽의 창을 열어 공기가 지나갈 길이 있는 상태예요.",
+  "price": "같은 면적에도 실사용 편의가 달라져요. 구조 이름만으로 가격 차이를 설명하기 어려워요.",
+  "check": "가구를 놓아도 창과 문 사이에 바람길이 남는지 확인하세요.",
+  "when": "",
+  "group": "개인 취향",
+  "core": false,
+  "personal": true
+ },
+ {
+  "id": "corridor",
+  "title": "복도 구조",
+  "q": "어떤 공용 복도라면 괜찮나요?",
+  "kind": "계단식/복도식/둘 다",
+  "meaning": "계단식은 승강기 홀을 중심으로, 복도식은 긴 통로를 따라 여러 집이 연결돼요.",
+  "price": "통행량과 사생활에 따른 선호 차이가 생길 수 있어요.",
+  "check": "현관 앞을 지나는 세대 수와 복도 쪽 창문을 확인하세요.",
+  "when": "",
+  "group": "개인 취향",
+  "core": false,
+  "personal": true
+ },
+ {
+  "id": "park",
+  "title": "공원과 산책로",
+  "q": "공원까지 몇 분이면 좋겠나요?",
+  "kind": "\u003c분",
+  "meaning": "공원 경계가 아니라 이용할 수 있는 입구까지 걸어요.",
+  "price": "산책 접근성이 매력적이어도 혼잡과 야간 소음에 따라 선호가 갈려요.",
+  "check": "해 질 무렵 조명과 횡단보도를 확인하세요.",
+  "when": "",
+  "group": "개인 취향",
+  "core": false,
+  "personal": true
+ },
+ {
+  "id": "worship",
+  "title": "종교시설",
+  "q": "자주 가는 종교시설까지 도보 몇 분이 적당한가요?",
+  "kind": "\u003c분",
+  "meaning": "개인별로 자주 방문하는 곳까지의 거리예요.",
+  "price": "나에게 중요한 편의가 모든 매수자의 가격 판단에 그대로 반영되지는 않아요.",
+  "check": "실제 방문 요일에 걸어 보세요.",
+  "when": "",
+  "group": "개인 취향",
+  "core": false,
+  "personal": true
+ },
+ {
+  "id": "land",
+  "title": "대지지분",
+  "meaning": "한 세대가 단지의 땅에 대해 갖는 공유 지분을 면적으로 나타낸 값이에요. 대지 10,000㎡ 중 지분이 1/200이라면 50㎡예요.",
+  "price": "정비사업에서 토지 권리와 관련돼 관심을 받을 수 있어요. 지분이 커도 분담금이 자동으로 작아지거나 수익이 보장되지는 않아요.",
+  "check": "등기기록의 대지권 비율과 대상 토지 면적을 확인하세요. 전체 면적을 세대수로 나누면 실제 지분과 다를 수 있어요.",
+  "group": "현장 지표"
+ },
+ {
+  "id": "gap",
+  "title": "동 간 거리",
+  "meaning": "서로 마주 보는 건물 사이의 간격이에요. 건폐율은 단지 전체 값이라 창 앞의 거리를 알려주지 않아요.",
+  "price": "채광과 사생활이 좋아지면 같은 면적이라도 선호가 달라질 수 있어요. 방향과 상대 건물 높이도 중요해요.",
+  "check": "거실과 침실 창을 각각 보고 앞동 거실이 얼마나 보이는지 확인하세요.",
+  "group": "현장 지표"
+ },
+ {
+  "id": "lift",
+  "title": "승강기 혼잡",
+  "meaning": "단지 전체 승강기 수보다 내가 탈 승강기를 몇 가구가 같이 쓰는지가 중요해요.",
+  "price": "대기가 길면 고층의 조망 장점이 줄 수 있어요. 대수만으로 가격 차이를 계산할 수는 없어요.",
+  "check": "해당 라인의 정차 층과 공용 대수를 보고 출근 시간 대기를 재보세요.",
+  "group": "현장 지표"
+ },
+ {
+  "id": "sale",
+  "title": "호가와 실거래가",
+  "meaning": "호가는 팔고 싶은 가격, 실거래가는 실제 계약해 신고된 가격이에요.",
+  "price": "호가와 실거래가 차이가 모두 협상 가능 금액은 아니에요. 시점·층·수리와 거래 조건이 다를 수 있어요.",
+  "check": "같은 단지와 전용면적의 계약일을 보고 해제 건은 빼세요. 거래가 드물면 자료 부족으로 표시하세요.",
+  "group": "현장 지표"
+ }
+];
+const $=s=>document.getElementById(s), dbkey='home.v2.conditions',E=(p,tag,t)=>{let n=document.createElement(tag);if(t!=null)n.textContent=t;p.append(n);return n};
+function B(p,t,fn,active){let n=E(p,'button',t);n.onclick=fn;if(active!==undefined)n.setAttribute('aria-pressed',active);return n}
+const fresh=()=>({version:'2.0',people:['공동','나','배우자'],answers:[{},{},{}],extra:[],stars:[]})
+let d=fresh(),who=0,page='시작',group='전체',query='';
+const item=id=>[...M,...d.extra].find(x=>x.id===id);
+function upgrade(o){
+ if(!o||!Array.isArray(o.people)||!o.people.length||!o.people.every(t=>typeof t==='string'&&t.trim())||!o.answers)throw Error();
+ if(o.version==='1.0'){
+ let n=fresh();n.people=o.people;n.legacy=o;
+ n.answers=o.people.map((_,i)=>{let z={};for(let id of 'price area rooms baths move region households age fee repair payment contribution destination commute walk transfer park worship'.split(' ')){
+ let a=o.answers[i]?.[id];if(a&&item(id).personal===!!i){z[id]={...a,level:a.level==='매우 중요'?'중요':a.level}}}return z})
+ return n}
+ if(o.version!=='2.0'||!Array.isArray(o.answers)||o.answers.length!==o.people.length||!o.answers.every(a=>a&&typeof a==='object'&&Object.values(a).every(v=>v&&typeof v==='object'))||!Array.isArray(o.extra)||!o.extra.every(x=>/^user_\d+$/.test(x.id)&&typeof x.kind==='string'&&typeof x.q==='string')||!Array.isArray(o.stars))throw Error();return o
+}
+try{let s=localStorage.getItem(dbkey);if(s)d=upgrade(JSON.parse(s))}catch{$('state').textContent='저장소 확인 필요'}
+function save(){try{localStorage.setItem(dbkey,JSON.stringify(d));$('state').textContent='기기 내 저장됨'}catch{$('state').textContent='임시 기록 · 백업 필요'}}
+function visible(x,i){
+ if(!x.when)return true;
+ let [,id,op,val]=x.when.match(/^(\w+)([=+!])(.*)$/),a=d.answers[item(id).personal?i:0][id];
+ if(!a||a.hidden||a.unknown||a.level==='무관')return false;
+ if(op==='+')return Number(a.limit)>0;
+ let vs=[a.value].flat().filter(Boolean);return vs.length>0&&(op==='!'?!vs.includes(val):val.split(',').some(t=>vs.includes(t)))}
+function validate(x,a){
+ if(a.hidden||a.unknown||a.level==='무관')return '';
+ let k=x.kind,has=t=>a[t]!=null&&a[t]!==''&&String(a[t]).trim()!=='';
+ if(k==='date'&&a.from&&a.to&&a.from>a.to)return '입주 기간의 순서를 확인하세요.';
+ if('<>='.includes(k[0])){
+ for(let t of ['ideal','limit'])if(has(t)&&(!Number.isFinite(+a[t])||+a[t]<0||(!k.endsWith('㎡')&&!x.id.startsWith('user_')&&!Number.isInteger(+a[t]))))return '0 이상의 수치를 입력하세요. 면적 이외에는 정수로 적어 주세요.';
+ if(has('ideal')&&has('limit')&&(k[0]==='<'?+a.ideal>+a.limit:+a.ideal<+a.limit))return '희망값이 허용 범위를 벗어났어요.'}
+ if(a.level==='필수'&&!(k==='date'?has('from')||has('to'):has('<>='.includes(k[0])?'limit':'value')))return '필수 조건의 기준값을 적어 주세요.';
+ return ''}
+function lab(p){
+ const div=E(p,'div');div.className='example';E(div,'b','같은 땅 10,000㎡에 지어 보기');let pic=E(div,'div'),out=E(div,'b'),eq=E(div,'p');
+ function slider(t,min,max,v,step){let l=E(div,'label'),txt=E(l,'span'),r=E(l,'input');Object.assign(r,{type:'range',min,max,step,value:v});r.oninput=draw;return ()=>{txt.textContent=t+' '+r.value+(t==='층수'?'층':'%');return +r.value}}
+ let area=slider('건폐율',10,50,20,5),height=slider('층수',1,20,10,1);
+ function draw(){let a=area(),n=height(),s=90*Math.sqrt(a/100);
+ pic.innerHTML='<svg viewBox="0 0 290 124" role="img" aria-label="위에서 본 대지와 옆에서 본 건물"><rect x="18" y="5" width="90" height="90" fill="#cadfb1"/><rect x="'+(63-s/2)+'" y="'+(50-s/2)+'" width="'+s+'" height="'+s+'" fill="#226754"/><path stroke="#547361" d="M158 96h110"/>'+Array.from({length:n},(_,i)=>'<rect fill="#226754" x="'+(213-s/2)+'" y="'+(92-i*4.5)+'" width="'+s+'" height="3.8"/>').join('')+'<g text-anchor="middle" font-size="12" fill="#183e36"><text x="63" y="115">위에서 본 모습</text><text x="213" y="115">옆에서 본 모습</text></g></svg>';
+ out.textContent='건폐율 '+a+'% · 용적률 '+(a*n)+'%';eq.textContent='층마다 '+(100*a).toLocaleString()+'㎡ × '+n+'층 = '+(100*a*n).toLocaleString()+'㎡'}
+ draw();E(div,'small','모든 층의 면적이 건축면적과 같고 제외 면적이 없는 가상 예시입니다. 20% × 10층과 10% × 20층을 비교해 보세요. 실제 허용 한도는 적용하지 않았습니다.')}
+function help(x){
+ const p=$('info'),h=$('help');p.replaceChildren();$('heading').textContent=x.title;
+ for(const [l,v] of [['쉽게 말하면',x.meaning],['집값과 어떤 관계가 있나요?',x.price],['현장에서는 이렇게 확인하세요',x.check]]){E(p,'h3',l);E(p,'p',v)}
+ if(['space','density'].includes(x.id)){
+ lab(p);B(p,x.id==='space'?'용적률도 알아보기 →':'건폐율도 알아보기 →',()=>help(item(x.id==='space'?'density':'space')));
+ E(p,'h3','정의 확인');for(let [t,id] of [['건축법 제55조','1028916489'],['제56조','1028916437'],['시행령 제119조','1032685335']]){
+ let a=E(p,'a',t);a.href='https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq='+id;a.target='_blank';a.rel='noopener'}}
+ let marked=d.stars.includes(x.id);
+ B(p,marked?'다시 볼 목록에서 빼기':'☆ 나중에 다시 보기',()=>{d.stars=marked?d.stars.filter(t=>t!==x.id):[...d.stars,x.id];save();h.close();if(page==='다시 보기')render()}).className='wide on';
+ if(!h.open)h.showModal();h.scrollTop=0;$('close').focus()}
+$('close').onclick=()=>$('help').close();$('demo').onclick=()=>help(item('space'));
+function card(x,i){
+ let a=d.answers[i][x.id]??={},s=E($('cards'),'article'),t=E(s,'div');s.id='c_'+x.id;t.className='title';
+ let desc=E(t,'div');desc.style.flex='1';E(desc,'span',x.title+' · '+d.people[i]).className='term';E(desc,'h3',x.q);
+ let b=B(t,'?',()=>help(x));b.className='help';b.setAttribute('aria-label',x.title+' 설명');
+ if(a.hidden){B(s,'다시 표시',()=>{delete a.hidden;save();render()});return}
+ let err=E(s,'div');err.className='error';err.setAttribute('aria-live','polite');
+ const k=x.kind,row=E(s,'div');row.className='row';
+ function update(){save();err.textContent=validate(x,a)}
+ function input(key,txt,type){
+ let l=E(row,'label',txt),v=E(l,'input');v.type=type;v.value=a[key]??'';
+ if(type==='number'){v.min=0;v.step='any';v.inputMode='decimal'}
+ v.oninput=()=>{a[key]=v.value;update()};
+ if(x.id==='cars')v.onchange=()=>setTimeout(render,120);return v}
+ if(a.unknown)E(row,'small','판단을 미뤘어요. 다시 보기에서 찾아볼 수 있어요.');
+ else if(a.level==='무관')E(row,'small','평가에서 제외합니다.');
+ else if('<>='.includes(k[0])){
+ let u=k.slice(1);if(k[0]!=='=')input('ideal','희망 ('+u+')','number');
+ let z=input('limit',({'<':'최대','>':'최소','=':'예정'}[k[0]])+' ('+u+')','number');
+ if(x.id==='area'){let f=E(s,'div');f.className='line';for(let v of [59,74,84])B(f,'최소 '+v+'㎡',()=>{z.value=v;z.oninput()}).className='sub'}
+ if(x.id==='price'){let hint=E(s,'small');const money=()=>{let n=Number(a.limit);hint.textContent=n>0?'최대 '+(n>=10000?Math.floor(n/10000)+'억 ':'')+(n%10000?(n%10000).toLocaleString()+'만':'')+'원':'예시  10억원은 100,000만원'};s.addEventListener('input',money);money()}
+ }else if(k==='date'){input('from','시작일','date');input('to','종료일','date')}
+ else if(k==='text'||k==='day')input('value',k==='text'?'직접 입력':'예정일',k==='day'?'date':'text');
+ else{let multi=k.startsWith('+');if(multi)E(s,'small','여러 개를 선택할 수 있어요.');
+ for(let v of k.replace(/^[!+]/,'').split('/')){let sel=multi?(a.value||[]).includes(v):a.value===v;
+ B(row,v,()=>{a.value=multi?(sel?a.value.filter(z=>z!==v):[...(a.value||[]),v]):sel?'':v;save();render()},sel)}}
+ let bottom=E(s,'div');bottom.className='line';
+ if(!k.startsWith('!')&&!k.startsWith('=')&&!['destination','transport','day'].includes(x.id)&&k!=='day'&&!a.unknown){
+ let l=E(bottom,'select');l.setAttribute('aria-label',x.title+' 중요도');l.style.width='auto';
+ for(let z of ['','필수','중요','선호','무관'])l.add(new Option(z||'중요도 선택',z));l.value=a.level||'';l.onchange=()=>{a.level=l.value;save();render()}}
+ B(bottom,a.unknown?'다시 답하기':'잘 모르겠어요',()=>{a.unknown=!a.unknown;if(a.unknown&&a.level==='무관')a.level='';save();if(!a.unknown&&page==='다시 보기')page='전체';render();if(a.unknown)help(x)},a.unknown||false).className='sub';
+ B(bottom,'숨기기',()=>{a.hidden=true;save();render()}).className='sub';err.textContent=validate(x,a)}
+function render(){
+ const nav=$('mainnav'),p=$('scope'),tools=$('tools'),c=$('cards');for(let e of [nav,p,tools,c])e.replaceChildren();
+ for(let t of ['시작','전체','용어 찾기','다시 보기','숨김'])B(nav,t,()=>{page=t;group='전체';query='';render()},t===page);
+ const all=M.concat(d.extra),mine=all.filter(x=>x.q&&x.personal===!!who&&(x.owner==null||x.owner===who));
+ $('custom').hidden=page==='용어 찾기'||page==='다시 보기';
+ $('legacy').textContent=d.legacy?'1.0 원본은 백업 파일의 legacy 항목에 보관됩니다. 이전 문항 중 형식이 다른 답은 다시 입력하세요.':'';
+ if(page==='용어 찾기'||page==='다시 보기'){
+ let search=E(tools,'input');search.placeholder='건폐율, 용적률, 대지지분, 주차…';search.setAttribute('aria-label','용어 검색');search.value=query;
+ function list(){c.replaceChildren();let last='';let rows=all.filter(x=>[x.title,x.q,x.meaning,x.price,x.check].join(' ').includes(query.trim()));
+ if(page==='다시 보기'){
+ E(c,'h2','판단을 미룬 조건');let total=0;
+ d.answers.forEach((a,i)=>rows.filter(x=>a[x.id]?.unknown&&!a[x.id].hidden&&visible(x,i)).forEach(x=>{let b=B(c,'',()=>{who=i;page='전체';group='전체';render();$('c_'+x.id).scrollIntoView({block:'center'})});b.className='entry';E(b,'b',x.title);E(b,'span',d.people[i]+' · 답하기 →');total++}));
+ if(!total)E(c,'p','미룬 조건이 없습니다.');rows=rows.filter(x=>d.stars.includes(x.id));E(c,'h2','저장한 설명')}
+ for(let x of rows){if(last!==x.group&&page==='용어 찾기')E(c,'h2',last=x.group);
+ let b=B(c,'',()=>help(x));b.className='entry';E(b,'b',x.title);E(b,'span','설명 보기 ↗')}
+ if(!rows.length)E(c,'p',page==='다시 보기'?'설명창에서 ☆을 눌러 보관하세요.':'다른 단어로 찾아보세요.')}
+ search.oninput=()=>{query=search.value;list()};list();return}
+ d.people.forEach((v,i)=>B(p,v,()=>{who=i;group='전체';render()},i===who));
+ B(p,'+ 구성원',()=>{let v=prompt('새 구성원의 별명');if(v?.trim()){who=d.people.push(v.trim())-1;d.answers.push({});group='전체';save();render()}});
+ if(who)B(p,'이름 변경',()=>{let t=prompt('별명',d.people[who]);if(t?.trim()){d.people[who]=t.trim();save();render()}}).className='sub';
+ if(page==='전체'){let f=E(tools,'select');f.setAttribute('aria-label','분류');for(let g of new Set(['전체',...mine.map(x=>x.group)]))f.add(new Option(g,g));f.value=group;f.onchange=()=>{group=f.value;render()}}
+ if(page==='시작')E(tools,'p',who?'각자 이동 기준 3개를 적어 보세요.':'공동 조건 4개로 시작하세요. 각자 출근 기준은 개인 탭에서 정합니다.').className='muted';
+ const rows=mine.filter(x=>page==='숨김'?d.answers[who][x.id]?.hidden:!d.answers[who][x.id]?.hidden&&visible(x,who)&&(page!=='시작'||x.core)&&(group==='전체'||group===x.group));
+ let last='';for(let x of rows){if(last!==x.group&&page!=='시작')E(c,'h2',last=x.group);card(x,who)}
+ if(!rows.length)E(c,'p','표시할 조건이 없습니다.');
+ if(page==='시작')B(c,'세부 조건 더 보기 →',()=>{page='전체';render();nav.scrollIntoView()}).className='wide on'}
+$('add').onclick=()=>{let q=$('q').value.trim(),k=$('kind').value;if(!q)return alert('질문을 적어주세요.');
+ d.extra.push({id:'user_'+Date.now(),owner:who,personal:!!who,group:'직접 추가',q,title:'직접 추가한 조건',kind:k==='text'?k:k+($('unit').value||'단위'),meaning:$('why').value||q,price:'내 선호가 다른 매수자의 가격 판단과 같은지 따로 확인하세요.',check:'후보마다 같은 방식으로 측정하고 근거를 메모하세요.'});page='전체';group='직접 추가';$('q').value=$('why').value='';save();render();$('cards').lastChild.scrollIntoView()};
+$('save').onclick=()=>{
+ for(let [i,ans] of d.answers.entries())for(let x of M.concat(d.extra))if(ans[x.id]&&visible(x,i)&&validate(x,ans[x.id])){who=i;page='전체';group='전체';render();$('c_'+x.id).scrollIntoView({block:'center'});return alert(x.title+' 입력값을 확인하세요.')}
+ let b=document.createElement('a');b.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));b.download='home-v2-'+Date.now()+'.json';b.click();setTimeout(()=>URL.revokeObjectURL(b.href),5000)};
+$('load').onchange=async e=>{let old=d;try{let o=upgrade(JSON.parse(await e.target.files[0].text()));if(confirm('모든 구성원의 현재 기준을 교체할까요?')){d=o;who=0;page='시작';group='전체';render();save()}}catch{d=old;render();alert('지원하지 않는 파일입니다.')}e.target.value=''};
+render()
+</script></html>
